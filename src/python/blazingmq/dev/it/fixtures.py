@@ -246,7 +246,7 @@ def cluster_fixture(request, configure) -> Iterator[Cluster]:
                 ):
                     try:
                         log_file_path.unlink()
-                    except:
+                    except OSError:
                         pass
 
             on_exit.callback(remove_log_file_handler)
@@ -445,7 +445,7 @@ def cluster_fixture(request, configure) -> Iterator[Cluster]:
 
                     try:
                         cluster.stop()
-                    except:
+                    except Exception:  # pylint: disable=broad-exception-caught
                         if not get_option_ini(
                             request.config, "bmq_tolerate_dirty_shutdown"
                         ):
