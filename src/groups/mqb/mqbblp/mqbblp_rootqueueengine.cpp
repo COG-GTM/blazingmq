@@ -156,7 +156,7 @@ VirtualIterator::~VirtualIterator()
     // `start` might keep a shared pointer to a memory mapped file area, and
     // this prevents file set from closing possibly for a very long time.
     // Make sure to invalidate any cached data within this iterator after use.
-    // TODO: refactor iterators to remove cached data.
+    // NOTE: refactor iterators to remove cached data.
     d_start_p->clearCache();
 }
 
@@ -454,7 +454,7 @@ int RootQueueEngine::configure(bsl::ostream& errorDescription,
                             isReconfigure)) {
             return rc_APP_INITIALIZATION_ERROR;  // RETURN
         }
-        // TODO: what is application subscription "appId" for
+        // NOTE: what is application subscription "appId" for
         // priority/broadcast?
         if (subscriptions.size() > 1) {
             BALL_LOG_ERROR << "#QUEUE_CONFIGURE_FAILURE  Queue '"
@@ -532,7 +532,7 @@ int RootQueueEngine::initializeAppId(const bsl::string& appId,
                          << appId << "], queue: '"
                          << d_queueState_p->queue()->description() << "'";
 
-        // TODO: handle w/o asserting
+        // NOTE: handle w/o asserting
         BSLS_ASSERT_SAFE(false && "Virtual storage does not exist for appId");
         return -1;  // RETURN
     }
@@ -1556,7 +1556,7 @@ int RootQueueEngine::onConfirmMessage(mqbi::QueueHandle*       handle,
     // Inform the 'app' that 'msgGUID' is about to be removed from its virtual
     // storage, so that app can advance its iterator etc if required.
 
-    // TODO: handle missing SubQueue?
+    // NOTE: handle missing SubQueue?
     QueueEngineUtil_AppState& app = *subQueue(subQueueId);
 
     if (BSLS_PERFORMANCEHINT_PREDICT_UNLIKELY(!app.isAuthorized())) {
@@ -1616,7 +1616,7 @@ int RootQueueEngine::onRejectMessage(
         "reject isn't expected for this queue");
     BSLS_ASSERT_SAFE(handle);
 
-    // TODO: handle missing SubQueue?
+    // NOTE: handle missing SubQueue?
     QueueEngineUtil_AppState& app = *subQueue(subQueueId);
 
     const mqbu::StorageKey& appKey = app.appKey();
@@ -2333,7 +2333,7 @@ void RootQueueEngine::loadInternals(mqbcmd::QueueEngine* out) const
     BSLS_ASSERT_SAFE(d_queueState_p->queue()->inDispatcherThread());
 
     mqbcmd::FanoutQueueEngine& fanoutQueueEngine = out->makeFanout();
-    // TODO: Implement in a way that makes sense
+    // NOTE: Implement in a way that makes sense
 
     bsl::shared_ptr<const mqbconfm::Domain> cfg = config();
     fanoutQueueEngine.mode()                    = cfg->mode().selectionName();

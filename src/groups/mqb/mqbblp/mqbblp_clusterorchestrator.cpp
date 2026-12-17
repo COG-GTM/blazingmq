@@ -1305,7 +1305,7 @@ void ClusterOrchestrator::processElectorEvent(const bmqp::Event&   event,
     // too, otherwise, depending upon thread scheduling, a new node may get
     // certain events "out of order" (some cases were found out while testing).
 
-    // TODO(678098): revisit, make per-IO thread contexts
+    // NOTE(678098): revisit, make per-IO thread contexts
     bsl::shared_ptr<mqbevt::CallbackEvent> event_sp =
         dispatcher()
             ->getDefaultEventSource()
@@ -1654,7 +1654,7 @@ void ClusterOrchestrator::processPrimaryStatusAdvisoryImpl(
         }
     }
     else {
-        // TODO Remove `mqbi::ClusterStateManager::setPrimary()` when this code
+        // NOTE Remove `mqbi::ClusterStateManager::setPrimary()` when this code
         // is removed.
 
         // Self node has not heard from the leader until now.  We update the

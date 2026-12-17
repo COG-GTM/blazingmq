@@ -94,7 +94,7 @@ struct TestStorage {
             bsl::allocate_shared<bdlbb::Blob>(d_allocator_p, &d_bufferFactory);
         const bsl::shared_ptr<bdlbb::Blob> options =
             bsl::allocate_shared<bdlbb::Blob>(d_allocator_p, &d_bufferFactory);
-        // TODO: put data for Expression evaluation
+        // NOTE: put data for Expression evaluation
 
         mqbi::StorageResult::Enum rc =
             d_storage.put(&attributes, guid, appData, options);

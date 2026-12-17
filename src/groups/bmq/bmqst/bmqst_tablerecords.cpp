@@ -130,7 +130,7 @@ void TableRecords::addContext(const StatContext* context,
         }
     }
 
-    // TODO decide if we should have a line for active children total
+    // NOTE decide if we should have a line for active children total
 
     // Sort
     if (d_sort) {

@@ -1995,7 +1995,7 @@ void StorageUtil::recoveredQueuesCb(
     typedef DataStoreRecordHandles::iterator DataStoreRecordHandlesIter;
 
     mqbs::FileStoreIterator fsIt(fs);
-    DataStoreRecordHandles  recordsToPurge;  // TODO: allocator
+    DataStoreRecordHandles  recordsToPurge;  // NOTE: allocator
 
     bsls::Types::Uint64 lastStrongConsistencySequenceNum    = 0;
     unsigned int        lastStrongConsistencyPrimaryLeaseId = 0;

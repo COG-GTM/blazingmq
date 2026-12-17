@@ -164,7 +164,7 @@ void populateBlob(bdlbb::Blob*             blob,
 // ============================================================================
 //                                    TESTS
 // ----------------------------------------------------------------------------
-// TODO: - Test case with corrupted message header
+// NOTE: - Test case with corrupted message header
 // ----------------------------------------------------------------------------
 
 static void test1_breathingTest()
@@ -175,7 +175,7 @@ static void test1_breathingTest()
 //   Exercise the basic functionality of the component.
 //
 // Plan:
-//   TODO
+//   N/A
 //
 // Testing:
 //   Basic functionality

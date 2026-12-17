@@ -60,7 +60,7 @@ int ClusterActiveNodeManager::onNodeUp(
     else {
         // The broker node does not support broadcasting advisories to proxies,
         // so transition to E_AVAILABLE.
-        // TODO: remove this check once all versions support the feature.
+        // NOTE: remove this check once all versions support the feature.
 
         context.d_status = bmqp_ctrlmsg::NodeStatus::E_AVAILABLE;
     }

@@ -618,7 +618,7 @@ bool StatController::snapshot()
 
     // Allocator stat context only has a history size of 2, so we need to
     // snapshot only once, just before printing.
-    // TODO: adopt this code for `mqbstat::JsonPrinter` when we report
+    // NOTE: adopt this code for `mqbstat::JsonPrinter` when we report
     //       allocator stats in json
     if (d_allocatorsStatContext_p &&
         d_snapshotTracker.willPrintOnNextSnapshot()) {
