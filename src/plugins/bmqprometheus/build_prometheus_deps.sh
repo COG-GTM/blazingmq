@@ -27,7 +27,7 @@ fetch_deps() {
     mv "srcs/curl-8.4.0" "srcs/curl"
 
     # Clone prometheus-cpp repo because it has git submodules
-    git clone https://github.com/jupp0r/prometheus-cpp.git srcs/prometheus-cpp
+    git clone --branch v1.3.0 --depth 1 https://github.com/jupp0r/prometheus-cpp.git srcs/prometheus-cpp
 }
 
 build_curl() {

@@ -51,7 +51,7 @@ jobs:
 
   build_ubuntu:
     name: Build [ubuntu, ${{ inputs.cxx_standard }}] ${{ inputs.ref }} ${{ inputs.target }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: get_dependencies
     outputs:
       artifact_key: ${{ steps.get_cache_key.outputs.artifact_key }}
@@ -102,7 +102,7 @@ jobs:
           sudo apt-get install -qy build-essential \
             gdb \
             curl \
-            python3.10 \
+            python3 \
             python3-pip \
             cmake \
             ninja-build \
