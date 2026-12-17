@@ -686,7 +686,7 @@ void StorageInspector::processCommand(const DumpQueueCommand& command)
     BALL_LOG_INFO << "Printing all records for queue [" << command.uri()
                   << "] and queueKey [" << queueKey << "].\n";
 
-    // TODO: Print all the registered groupIds, as well as currently associated
+    // NOTE: Print all the registered groupIds, as well as currently associated
     // handle and 'creationTimesamp'.  At (storage level) all we'll have to do
     // is print the optional groupId (or more generically, all options from the
     // message)

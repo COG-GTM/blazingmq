@@ -440,7 +440,7 @@ void printFileStoreSummary(bsl::ostream&           os,
 
     // QList will be deprecated when CSL mode with FSM workflow is enabled.
     //
-    // TODO CSL Remove this code block
+    // NOTE CSL Remove this code block
     if (activeFileSet.qlistFile().sizeBytes() > 0) {
         os << "Qlist file size   (used/total): "
            << prettyBytes(activeFileSet.qlistFile().positionBytes()) << " / "

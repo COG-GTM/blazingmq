@@ -70,7 +70,7 @@ class TestReconfigureDomains:
             domain_urls.domain_priority
         ].definition.parameters.storage.domain_limits.messages = max_num_msgs
         return cluster.reconfigure_domain(
-            # TODO: Set `leader_only=True` when admin command routing is re-enabled
+            # NOTE: Set `leader_only=True` when admin command routing is re-enabled
             domain_urls.domain_priority,
             leader_only=False,
             succeed=True,

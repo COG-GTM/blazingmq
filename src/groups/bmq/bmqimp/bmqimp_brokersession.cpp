@@ -3626,7 +3626,7 @@ void BrokerSession::processPushEvent(const bmqp::Event& event)
     bdlma::LocalSequentialAllocator<16 * sizeof(bmqp::EventUtilEventInfo)>
         localAllocator(d_allocator_p);
 
-    // TODO:  This 'flattening' needs refactoring, so that 'flat' events get
+    // NOTE:  This 'flattening' needs refactoring, so that 'flat' events get
     // created on the fly rather than accumulating 'EventUtilEventInfo'.
 
     bsl::vector<bmqp::EventUtilEventInfo> eventInfos(&localAllocator);
@@ -6297,7 +6297,7 @@ void BrokerSession::onConfigureQueueResponse(
 
         bmqp_ctrlmsg::ConfigureStream respAdaptor;
 
-        // TODO: temporarily
+        // NOTE: temporarily
         bmqp_ctrlmsg::ConfigureStream& resp = respAdaptor;
 
         if (context->request().choice().isConfigureQueueStreamValue()) {

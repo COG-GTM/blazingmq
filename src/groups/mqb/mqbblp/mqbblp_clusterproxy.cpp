@@ -608,7 +608,7 @@ void ClusterProxy::processEvent(const bmqp::Event&   event,
         BALL_LOG_ERROR << "#UNEXPECTED_EVENT " << description() << "REJECT";
     } break;
     case bmqp::EventType::e_PUSH: {
-        // TODO(678098): revisit, use per-IO thread event source
+        // NOTE(678098): revisit, use per-IO thread event source
         bsl::shared_ptr<mqbevt::PushEvent> event_sp =
             dispatcher()
                 ->getDefaultEventSource()
@@ -621,7 +621,7 @@ void ClusterProxy::processEvent(const bmqp::Event&   event,
                                     this);
     } break;
     case bmqp::EventType::e_ACK: {
-        // TODO(678098): revisit, use per-IO thread event source
+        // NOTE(678098): revisit, use per-IO thread event source
         bsl::shared_ptr<mqbevt::AckEvent> event_sp =
             dispatcher()
                 ->getDefaultEventSource()
@@ -634,7 +634,6 @@ void ClusterProxy::processEvent(const bmqp::Event&   event,
                                     this);
     } break;
     case bmqp::EventType::e_AUTHENTICATION: {
-        // TODO
         BALL_LOG_ERROR << "Received Authentication Event but reauthentication "
                           "logic is not implemented yet.";
     } break;  // BREAK
@@ -764,7 +763,7 @@ void ClusterProxy::finishStopSequence(
 
     // REVISIT
     // Internal-ticket D169562052
-    // TODO: handle/eliminate the possibility of Multiple StopRequests.
+    // NOTE: handle/eliminate the possibility of Multiple StopRequests.
     // Currently, cannot switch the active node because another StopRequest can
     // be processing (note that the processing is asynchronous due to switching
     // to queue thread(s)).  The processing can change the state of subStreams

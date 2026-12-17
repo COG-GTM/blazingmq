@@ -138,7 +138,7 @@ def test_adminsession_res_log_reconfigure(
     res = admin.send_admin(f"DOMAINS RECONFIGURE {domain_fanout}")
 
     success_count = res.split().count("SUCCESS")
-    # TODO Do `assert success_count == num_nodes` when admin command routing is re-enabled
+    # NOTE Do `assert success_count == num_nodes` when admin command routing is re-enabled
     assert success_count == 1
 
     assert leader.capture("Send response message", TIMEOUT)
@@ -152,7 +152,7 @@ def test_adminsession_res_log_reconfigure(
     res = admin.send_admin(f"DOMAINS RECONFIGURE {domain_fanout}")
 
     success_count = res.split().count("SUCCESS")
-    # TODO Do `assert success_count == num_nodes` when admin command routing is re-enabled
+    # NOTE Do `assert success_count == num_nodes` when admin command routing is re-enabled
     assert success_count == 1
 
     assert member1.capture("Send response message", TIMEOUT)

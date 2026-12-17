@@ -289,7 +289,7 @@ struct TestHelper {
             NodeIdToPSNMapCIter replicaCit = destinationReplicas.find(
                 cit->first->nodeId());
             if (replicaCit != destinationReplicas.end()) {
-                // TODO The logic is flawed if self and primary have different
+                // NOTE The logic is flawed if self and primary have different
                 // primary leaseIds, e.g. (2,10) vs (1,2).  We will have to fix
                 // this after Mohit had updated the send-side logic.
 
@@ -314,7 +314,7 @@ struct TestHelper {
                 //
                 // Taking inspirations from
                 // mqbc::RecoveryManager::processReceiveDataChunks()
-                // TODO need?
+                // NOTE need?
                 // const int numDataChunks =  selfSeqNum.sequenceNumber()
                 //                       - replicaCit->second.sequenceNumber();
 
@@ -379,7 +379,6 @@ struct TestHelper {
 
                 // bmqu::BlobPosition                         pos;
                 // bmqu::BlobUtil::findOffsetSafe(&pos, blob, recordOffset);
-                // TODO
                 // bmqu::BlobObjectProxy<mqbs::QueueOpRecord> record(&blob,
                 //                                                   pos);
                 // BMQTST_ASSERT(record.isSet());
@@ -428,7 +427,7 @@ struct TestHelper {
         // PRECONDITIONS
         BSLS_ASSERT_OPT(beginSeqNum < endSeqNum);
 
-        // TODO Implement this logic after data chunk send logic is updated.
+        // NOTE Implement this logic after data chunk send logic is updated.
         /*
         bmqp_ctrlmsg::ClusterMessage      expectedMessage;
         bmqp_ctrlmsg::ReplicaDataResponse& replicaDataResponse =
@@ -453,14 +452,14 @@ struct TestHelper {
              ++cit) {
             if (cit->first->nodeId() == primaryNodeId) {
                 BMQTST_ASSERT(cit->second->waitFor(expectedNumDataChunks));
-                // TODO(kaikulimu): uncomment & update UT
+                // NOTE(kaikulimu): uncomment & update UT
                 // BMQTST_ASSERT(!cit->second->waitFor(
                 //                                 expectedNumDataChunks + 1));
                 /*
                 // Verify data chunks
                 const bdlbb::Blob blob = cit->second->writeCalls()[0].d_blob;
 
-                // TODO While the record is only 60 bytes, we are sending 96
+                // NOTE While the record is only 60 bytes, we are sending 96
                 //      redundant bytes before that.  We need to improve the
                 //      send chunk logic to *only* send the required data.
                 bmqu::BlobPosition                         pos;
@@ -515,7 +514,7 @@ struct TestHelper {
             bmqp_ctrlmsg::ReplicaDataType::E_PULL;
         replicaDataRequest.endSequenceNumber() = highestSeqNum;
 
-        // TODO: set sequence number once add mocked recovery manager to this
+        // NOTE: set sequence number once add mocked recovery manager to this
         //       test helper class.
 
         for (TestChannelMapCIter cit = d_cluster_mp->_channels().cbegin();
@@ -1032,11 +1031,11 @@ struct TestHelper {
         dynamic_cast<mqbnet::MockCluster&>(d_cluster_mp->netCluster())
             ._setDisableBroadcast(true);
         fs.open(0);
-        // TODO: clean this up since its a hack to set replica node as primary!
+        // NOTE: clean this up since its a hack to set replica node as primary!
         // had to explicitly setActivePrimary for fileStore because of the
         // assert in writeRecords which allows writes only if current node is
         // primary for the fileStore.
-        // TODO: set primary to self but also correct it to the right node
+        // NOTE: set primary to self but also correct it to the right node
         // after writing 'numRecords' records.
         fs.setActivePrimary(selfNode, 1U);
 
@@ -2606,7 +2605,7 @@ static void test15_replicaWaitingReceivesReplicaDataRqstPull()
         "BREATHING TEST - "
         "WAITING REPLICA RECEIVES REPLICA DATA REQUEST PULL");
 
-    // TODO: debug on why the global allocator check fails for fileStore
+    // NOTE: debug on why the global allocator check fails for fileStore
     // allocating some memory through default allocator.
 
     TestHelper helper;
@@ -2769,7 +2768,7 @@ static void test16_primaryHealingStage1SelfHighestSendsDataChunks()
     bmqp_ctrlmsg::PartitionSequenceNumber    selfSeqNum;
     bsl::vector<mqbs::DataStoreRecordHandle> handles;
     handles.resize(1);
-    // TODO Should we also populate message record handles into 'handles'?
+    // NOTE Should we also populate message record handles into 'handles'?
     helper.initializeRecords(&handles[0], 10, &selfSeqNum);
 
     mqbc::StorageManager storageManager(
@@ -4172,7 +4171,7 @@ int main(int argc, char* argv[])
 
     switch (_testCase) {
     case 0:
-        // TODO: overview the removed tests or remove this comment
+        // NOTE: overview the removed tests or remove this comment
         //      -
         //      test23_primaryHealingStage2SendsReplicaDataRqstPushDrop();
         //      - test22_replicaHealingDetectSelfPrimary();

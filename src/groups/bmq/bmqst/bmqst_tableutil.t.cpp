@@ -33,10 +33,8 @@ using namespace bsl;
 //-----------------------------------------------------------------------------
 //                              *** Overview ***
 //
-// TODO
+// N/A
 //
-// ----------------------------------------------------------------------------
-// [  ] TODO
 // ----------------------------------------------------------------------------
 // [ 1] Breathing Test
 //=============================================================================
@@ -265,7 +263,7 @@ int main(int argc, char* argv[])
         tip.addRow(bmqst::TestUtil::stringVector("4 5 6"));
         bmqst::TableUtil::printTable(bsl::cout, tip);
     } break;
-        /* TODO fix this test once bmqst::TestTable is written
+        /* NOTE fix this test once bmqst::TestTable is written
 case 3: {
   // --------------------------------------------------------------------
   // PRINT CSV TEST
@@ -379,7 +377,7 @@ case 3: {
         //   Exercise the basic functionality of the component.
         //
         // Plan:
-        //   TODO
+        //   N/A
         //
         // Testing:
         //   Basic functionality

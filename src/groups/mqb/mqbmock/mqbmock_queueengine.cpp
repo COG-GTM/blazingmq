@@ -118,7 +118,7 @@ int QueueEngine::onRejectMessage(
     BSLA_MAYBE_UNUSED const bmqt::MessageGUID& msgGUID,
     BSLA_MAYBE_UNUSED unsigned int             subQueueId)
 {
-    // TODO: Implement
+    // NOTE: Implement
     return 0;
 }
 

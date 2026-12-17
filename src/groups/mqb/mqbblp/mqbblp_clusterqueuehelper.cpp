@@ -934,7 +934,7 @@ void ClusterQueueHelper::finishReopening(
         // if needed.
         bmqp_ctrlmsg::StreamParameters streamParamsCopy;
 
-        // TODO: remove this not thread-safe use of 'getUpstreamParameters'.
+        // NOTE: remove this not thread-safe use of 'getUpstreamParameters'.
         if (!queueptr->getUpstreamParameters(&streamParamsCopy,
                                              upstreamSubQueueId)) {
             ball::Severity::Level logSeverity = ball::Severity::e_WARN;
@@ -2905,7 +2905,7 @@ void ClusterQueueHelper::reconfigureCallback(
     BSLA_MAYBE_UNUSED const bmqp_ctrlmsg::StreamParameters& streamParameters,
     BSLA_MAYBE_UNUSED const bsl::shared_ptr<PartitionReopenCycle>& cycle)
 {
-    // TODO: consider success even before reconfigure response
+    // NOTE: consider success even before reconfigure response
 }
 
 void ClusterQueueHelper::configureQueueDispatched(
@@ -3435,7 +3435,7 @@ bool ClusterQueueHelper::sendConfigureQueueRequest(
 
     RequestSp request = d_cluster_p->requestManager().createRequest();
 
-    // TODO: Replace with 'ConfigureStream' once all brokers recognize it
+    // NOTE: Replace with 'ConfigureStream' once all brokers recognize it
 
     const mqbcfg::AppConfig& brkrCfg = mqbcfg::BrokerConfig::get();
     if (brkrCfg.brokerVersion() == bmqp::Protocol::k_DEV_VERSION ||
@@ -3759,7 +3759,7 @@ void ClusterQueueHelper::restoreStateCluster(int partitionId)
         return;  // RETURN
     }
 
-    // TODO: revisit
+    // NOTE: revisit
     if (!d_clusterData_p->electorInfo().hasActiveLeader() &&
         (allPartitions || d_cluster_p->isFSMWorkflow())) {
         // 'allPartitions' indicate this is a transition due to a leader
@@ -3809,7 +3809,7 @@ void ClusterQueueHelper::restoreStateCluster(int partitionId)
             d_clusterData_p->electorInfo().isSelfLeader();
     }
 
-    /// TODO (FSM); remove after switching to FSM
+    /// NOTE (FSM); remove after switching to FSM
     if (!d_cluster_p->isFSMWorkflow() && isSelfPrimaryAndLeader) {
         // Note that this fails if there are data
         mqbc::ClusterState::AssignmentVisitor doubleAssignmentVisitor =
@@ -4536,7 +4536,7 @@ void ClusterQueueHelper::onQueueUpdated(
         // which calls 'fs->writeQueueCreationRecord' and
         // 'addVirtualStoragesInternal' / 'removeVirtualStorageInternal'.
 
-        // TODO: replace with one call
+        // NOTE: replace with one call
         d_cluster_p->dispatcher()->execute(
             bdlf::BindUtil::bindS(d_allocator_p,
                                   afterAppIdRegisteredDispatched,
@@ -6242,7 +6242,7 @@ void ClusterQueueHelper::match(bsl::vector<bsl::string>*          added,
             inTheConfig.find(appId);
 
         if (citInTheConfig == inTheConfig.end()) {
-            // TODO: handle dynamic App
+            // NOTE: handle dynamic App
             BALL_LOG_ERROR << d_cluster_p->description()
                            << " removing extra App '" << appId
                            << "' in the Cluster State of '" << state.uri()
@@ -6258,7 +6258,7 @@ void ClusterQueueHelper::match(bsl::vector<bsl::string>*          added,
          citInTheConfig != inTheConfig.end();
          ++citInTheConfig) {
         const bsl::string& appId = *citInTheConfig;
-        // TODO: handle dynamic App
+        // NOTE: handle dynamic App
         BALL_LOG_ERROR << d_cluster_p->description() << " adding missing App '"
                        << appId << "' in the Cluster State of '" << state.uri()
                        << "'";

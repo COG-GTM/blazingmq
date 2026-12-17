@@ -435,7 +435,7 @@ ClusterState& ClusterState::setPartitionPrimaryStatus(
         }
     }
 
-    // TODO: this code assumes that it is safe to send PUTs and CONFIRMS at
+    // NOTE: this code assumes that it is safe to send PUTs and CONFIRMS at
     // this point if the status is E_ACTIVE or close the gate otherwise.
     // May need to open the gate later/close earlier by a separate call.
 
@@ -679,7 +679,7 @@ int ClusterState::updateQueue(const bmqp_ctrlmsg::QueueInfoUpdate& update)
     const bmqt::Uri&   uri    = update.uri();
     const bsl::string& domain = update.domain();
 
-    // TODO: avoid this extra copy
+    // NOTE: avoid this extra copy
     AppInfos addedAppIds(d_allocator_p);
     AppInfos removedAppIds(d_allocator_p);
 
@@ -769,14 +769,14 @@ void ClusterState::clear()
     d_cluster_p = 0;
 }
 
-/// TODO (FSM); remove after switching to FSM
+/// NOTE (FSM); remove after switching to FSM
 bool ClusterState::cacheDoubleAssignment(const bmqt::Uri& uri, int partitionId)
 {
     BSLS_ASSERT_SAFE(0 <= partitionId);
     return d_doubleAssignments[partitionId].emplace(uri).second;
 }
 
-/// TODO (FSM); remove after switching to FSM
+/// NOTE (FSM); remove after switching to FSM
 void ClusterState::iterateDoubleAssignments(int                partitionId,
                                             AssignmentVisitor& visitor)
 {

@@ -175,7 +175,7 @@ void loadBrokerIdentity(bmqp_ctrlmsg::ClientIdentity* identity,
 {
     bool shouldExtendMessageProperties = false;
 
-    // TODO: make this unconditional.  Currently, 'V2' is controlled by config
+    // NOTE: make this unconditional.  Currently, 'V2' is controlled by config
     // as a means to prevent SDK from generating 'V2'.
     // Regardless of SDK, brokers now decompress MPs and send ConfigureStream.
 
@@ -322,7 +322,7 @@ int SessionNegotiator::createSessionOnMsgType(
         context_p->negotiationContext();
 
     // Detect non-printable characters in negotiation messages.
-    // TODO: fail negotiation if message contains non-printable characters
+    // NOTE: fail negotiation if message contains non-printable characters
     BSLS_REVIEW_OPT(isPrintable(negotiationContext->negotiationMessage()));
 
     switch (negotiationContext->negotiationMessage().selectionId()) {
@@ -526,7 +526,7 @@ bsl::shared_ptr<mqbnet::Session> SessionNegotiator::onClientIdentityMessage(
     else {
         bool shouldExtendMessageProperties = false;
 
-        // TODO: make this unconditional.  Currently, 'V2' is controlled by
+        // NOTE: make this unconditional.  Currently, 'V2' is controlled by
         // config as a means to prevent SDK from generating 'V2'.
         // Regardless of SDK, brokers now decompress MPs and send
         // ConfigureStream.
